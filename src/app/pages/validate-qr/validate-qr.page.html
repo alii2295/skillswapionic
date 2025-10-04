@@ -1,0 +1,57 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/my-exchanges"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Valider l'échange</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" *ngIf="exchange">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ exchange.skillTitle }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Montant :</strong> {{ exchange.pointsAmount }} points</p>
+      <p><strong>Avec :</strong> {{ exchange.requesterName }} & {{ exchange.providerName }}</p>
+    </ion-card-content>
+  </ion-card>
+
+  <div class="qr-section ion-text-center">
+    <h2>Votre QR Code</h2>
+    <p>Montrez ce code à l'autre personne</p>
+    
+    <div class="qr-container">
+      <qrcode 
+        [qrdata]="qrCodeData" 
+        [width]="256" 
+        [errorCorrectionLevel]="'M'">
+      </qrcode>
+    </div>
+
+    <p class="code-text">{{ qrCodeData }}</p>
+  </div>
+
+  <div class="ion-padding">
+    <ion-button expand="block" size="large" (click)="simulateScan()">
+      <ion-icon name="scan" slot="start"></ion-icon>
+      Scanner le QR de l'autre personne
+    </ion-button>
+
+    <ion-card class="info-card">
+      <ion-card-content>
+        <p class="ion-text-center">
+          <ion-icon name="qr-code" style="font-size: 32px; color: var(--ion-color-primary);"></ion-icon>
+        </p>
+        <h3>Comment ça marche ?</h3>
+        <ol>
+          <li>Montrez votre QR code ci-dessus</li>
+          <li>L'autre personne scanne votre code</li>
+          <li>Vous scannez le code de l'autre personne</li>
+          <li>Les points sont transférés automatiquement</li>
+        </ol>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

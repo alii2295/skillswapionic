@@ -1,0 +1,136 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mes Échanges</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Segment -->
+  <ion-segment [(ngModel)]="selectedSegment" (ionChange)="segmentChanged($event)">
+    <ion-segment-button value="received">
+      <ion-label>Reçues ({{ receivedRequests.length }})</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="sent">
+      <ion-label>Envoyées ({{ sentRequests.length }})</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- Demandes reçues -->
+  <div *ngIf="selectedSegment === 'received'">
+    <ion-card *ngFor="let exchange of receivedRequests">
+      <ion-card-header>
+        <ion-card-subtitle>
+          <ion-badge [color]="getStatusColor(exchange.status)">
+            {{ getStatusLabel(exchange.status) }}
+          </ion-badge>
+        </ion-card-subtitle>
+        <ion-card-title>{{ exchange.skillTitle }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-item lines="none">
+          <ion-label>
+            <h3>Demandé par : {{ exchange.requesterName }}</h3>
+            <p>{{ exchange.pointsAmount }} points</p>
+            <p>{{ formatDate(exchange.createdAt) | date:'dd/MM/yyyy HH:mm' }}</p>
+          </ion-label>
+        </ion-item>
+
+        <!-- Actions si pending -->
+        <div *ngIf="exchange.status === 'pending'" class="actions">
+          <ion-button expand="block" color="success" (click)="acceptRequest(exchange)">
+            <ion-icon name="checkmark-circle" slot="start"></ion-icon>
+            Accepter
+          </ion-button>
+          <ion-button expand="block" color="danger" fill="outline" (click)="rejectRequest(exchange)">
+            <ion-icon name="close-circle" slot="start"></ion-icon>
+            Refuser
+          </ion-button>
+        </div>
+
+        <!-- Action si accepted -->
+        <div *ngIf="exchange.status === 'accepted'" class="actions">
+          <ion-button expand="block" color="primary" (click)="openQRScanner(exchange)">
+            <ion-icon name="qr-code" slot="start"></ion-icon>
+            Valider avec QR Code
+          </ion-button>
+        </div>
+
+        <!-- Message si completed -->
+        <div *ngIf="exchange.status === 'completed'" class="ion-text-center">
+          <ion-note color="success">
+            <p>✅ Échange terminé ! Vous avez reçu {{ exchange.pointsAmount }} points.</p>
+          </ion-note>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Message si aucune demande reçue -->
+    <div *ngIf="receivedRequests.length === 0" class="empty-state ion-text-center ion-padding">
+      <ion-icon name="sad-outline" style="font-size: 64px; color: var(--ion-color-medium);"></ion-icon>
+      <h2>Aucune demande reçue</h2>
+      <p>Les demandes pour vos compétences apparaîtront ici.</p>
+    </div>
+  </div>
+
+  <!-- Demandes envoyées -->
+  <div *ngIf="selectedSegment === 'sent'">
+    <ion-card *ngFor="let exchange of sentRequests">
+      <ion-card-header>
+        <ion-card-subtitle>
+          <ion-badge [color]="getStatusColor(exchange.status)">
+            {{ getStatusLabel(exchange.status) }}
+          </ion-badge>
+        </ion-card-subtitle>
+        <ion-card-title>{{ exchange.skillTitle }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-item lines="none">
+          <ion-label>
+            <h3>Proposé par : {{ exchange.providerName }}</h3>
+            <p>{{ exchange.pointsAmount }} points</p>
+            <p>{{ formatDate(exchange.createdAt) | date:'dd/MM/yyyy HH:mm' }}</p>
+          </ion-label>
+        </ion-item>
+
+        <!-- Message si pending -->
+        <div *ngIf="exchange.status === 'pending'" class="ion-text-center">
+          <ion-note>
+            <ion-icon name="time-outline"></ion-icon>
+            <p>En attente de réponse...</p>
+          </ion-note>
+        </div>
+
+        <!-- Action si accepted -->
+        <div *ngIf="exchange.status === 'accepted'" class="actions">
+          <ion-button expand="block" color="primary" (click)="openQRScanner(exchange)">
+            <ion-icon name="qr-code" slot="start"></ion-icon>
+            Valider avec QR Code
+          </ion-button>
+        </div>
+
+        <!-- Message si completed -->
+        <div *ngIf="exchange.status === 'completed'" class="ion-text-center">
+          <ion-note color="success">
+            <p>✅ Échange terminé ! {{ exchange.pointsAmount }} points dépensés.</p>
+          </ion-note>
+        </div>
+
+        <!-- Message si rejected -->
+        <div *ngIf="exchange.status === 'rejected'" class="ion-text-center">
+          <ion-note color="danger">
+            <p>❌ Demande refusée</p>
+          </ion-note>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Message si aucune demande envoyée -->
+    <div *ngIf="sentRequests.length === 0" class="empty-state ion-text-center ion-padding">
+      <ion-icon name="sad-outline" style="font-size: 64px; color: var(--ion-color-medium);"></ion-icon>
+      <h2>Aucune demande envoyée</h2>
+      <p>Parcourez les compétences et demandez des échanges !</p>
+    </div>
+  </div>
+</ion-content>

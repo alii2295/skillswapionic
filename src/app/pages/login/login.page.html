@@ -1,0 +1,31 @@
+<ion-content class="ion-padding">
+  <div class="login-container">
+    <div class="logo-section">
+      <ion-icon name="swap-horizontal" color="primary" style="font-size: 80px;"></ion-icon>
+      <h1>SkillSwap</h1>
+      <p>Échangez vos compétences</p>
+    </div>
+
+    <ion-card>
+      <ion-card-content>
+        <ion-item>
+          <ion-label position="floating">Email</ion-label>
+          <ion-input type="email" [(ngModel)]="email"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Mot de passe</ion-label>
+          <ion-input type="password" [(ngModel)]="password"></ion-input>
+        </ion-item>
+
+        <ion-button expand="block" (click)="login()" class="ion-margin-top">
+          Connexion
+        </ion-button>
+
+        <ion-button expand="block" fill="clear" routerLink="/register">
+          Créer un compte
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

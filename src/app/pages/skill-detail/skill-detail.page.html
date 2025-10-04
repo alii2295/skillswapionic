@@ -1,0 +1,66 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Détails</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="skill && provider">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>
+        <ion-badge [color]="skill.category === 'tech' ? 'primary' : 'secondary'">
+          {{ skill.category }}
+        </ion-badge>
+      </ion-card-subtitle>
+      <ion-card-title>{{ skill.title }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p class="description">{{ skill.description }}</p>
+
+      <div class="points-section">
+        <ion-chip color="success">
+          <ion-icon name="cash-outline"></ion-icon>
+          <ion-label>{{ skill.pointsValue }} points</ion-label>
+        </ion-chip>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Proposé par</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item lines="none">
+        <ion-avatar slot="start">
+          <ion-icon name="person-circle" style="font-size: 48px;"></ion-icon>
+        </ion-avatar>
+        <ion-label>
+          <h2>{{ provider.displayName }}</h2>
+          <p>{{ formatDate(provider.createdAt) | date:'dd/MM/yyyy HH:mm' }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <div class="ion-padding" *ngIf="canRequest && currentUser">
+    <ion-button expand="block" size="large" (click)="requestExchange()">
+      <ion-icon name="swap-horizontal" slot="start"></ion-icon>
+      Demander cet échange
+    </ion-button>
+    
+    <ion-note class="ion-text-center">
+      <p>Votre solde actuel : {{ currentUser.pointsBalance }} points</p>
+    </ion-note>
+  </div>
+
+  <div class="ion-padding ion-text-center" *ngIf="!canRequest">
+    <ion-note>
+      <p>C'est votre propre compétence</p>
+    </ion-note>
+  </div>
+</ion-content>
